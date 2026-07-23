@@ -4,7 +4,11 @@
   "version": "1.0",
   "permissions": ["storage"],
   "action": {
-    "default_popup": "popup.html"
+    "default_popup": "popup.html",
+	"default_icon" : "popup.svg"
+  },
+  "icons":{
+	  "128":"icon.svg"
   },
   "content_scripts": [
     {
