@@ -1,6 +1,5 @@
 async function init()
 {
-
 	const speedOverlay = document.createElement("div");
 
 	speedOverlay.id = "speed-overlay";
@@ -22,7 +21,7 @@ async function init()
 		borderRadius: "8px",
 
 		zIndex: "2147483647",
-		pointerEvents: "none"
+		pointerEvents: "none",
 		opacity: "0.4"
 	});
 
@@ -137,4 +136,5 @@ async function init()
 
 	},true)//capture phase instead of bubble phase
 }
+
 init();
