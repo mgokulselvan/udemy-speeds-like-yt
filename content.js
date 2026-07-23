@@ -1,6 +1,37 @@
 async function init()
 {
 
+	const speedOverlay = document.createElement("div");
+
+	speedOverlay.id = "speed-overlay";
+
+	Object.assign(speedOverlay.style, {
+		position: "fixed",
+
+		top: "20px",
+		right: "20px",
+
+		background: "rgba(0,0,0,0.75)",
+		color: "white",
+
+		fontFamily: "Arial, sans-serif",
+		fontSize: "24px",
+		fontWeight: "bold",
+
+		padding: "8px 14px",
+		borderRadius: "8px",
+
+		zIndex: "2147483647",
+		pointerEvents: "none"
+		opacity: "0.4"
+	});
+
+	document.body.appendChild(speedOverlay);
+
+	function updateSpeedOverlay(videoElement) {
+		speedOverlay.textContent = `${videoElement.playbackRate.toFixed(1)}×`;
+	}
+
 	let timer = null;
 	let spaceheld = false;
 
@@ -40,10 +71,12 @@ async function init()
 
 		if(event.key.toLowerCase() === 'l'){
 			videoElement.playbackRate+=FORWARD_STEP;
+			updateSpeedOverlay(videoElement);
 		}
 
 		if(event.key.toLowerCase() === 'h'){
 			videoElement.playbackRate=Math.max(videoElement.playbackRate-BACKWARD_STEP,1);
+			updateSpeedOverlay(videoElement);
 		}
 
 		if(event.code === "Space" && !event.repeat){//event.repeat is true, if this event is repeated(key is held down)
@@ -55,8 +88,8 @@ async function init()
 			timer = setTimeout(()=>{
 				spaceheld = true;
 				videoElement.playbackRate = HOLD_SPEED;
+				updateSpeedOverlay(videoElement);
 			},200);
-
 		}
 		if(event.code === "Space" && event.repeat){// so that when its on repeat, it doesnt reach udemy's event lister and pause the video, instead this block prevents the default behaviour
 			event.preventDefault();
@@ -66,7 +99,8 @@ async function init()
 		}
 
 		if(event.key.toLowerCase() === 'c'){
-			videoElement.playbackRate = 0;
+			videoElement.playbackRate = 1;
+			updateSpeedOverlay(videoElement);
 		}
 
 	},true)//capture phase instead of bubble phase
@@ -92,6 +126,7 @@ async function init()
 			if(spaceheld === true){
 				spaceheld = false;
 				videoElement.playbackRate=1;
+				updateSpeedOverlay(videoElement);
 			}else{
 				if(videoElement.paused)
 					videoElement.play();
