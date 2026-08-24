@@ -62,6 +62,7 @@ async function init()
 		speedOverlay.textContent = `${videoElement.playbackRate.toFixed(1)}×`;
 	}
 
+	let speedBeforeSpaceHeld=1;
 	let timer = null;
 	let spaceheld = false;
 
@@ -119,6 +120,7 @@ async function init()
 			//disables the default behaviour or the space key
 
 			timer = setTimeout(()=>{
+				speedBeforeSpaceHeld = videoElement.playbackRate
 				spaceheld = true;
 				videoElement.playbackRate = HOLD_SPEED;
 				updateSpeedOverlay(videoElement);
@@ -161,7 +163,7 @@ async function init()
 
 			if(spaceheld === true){
 				spaceheld = false;
-				videoElement.playbackRate=1;
+				videoElement.playbackRate=speedBeforeSpaceHeld;
 				updateSpeedOverlay(videoElement);
 			}else{
 				if(videoElement.paused)
