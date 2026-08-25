@@ -113,6 +113,11 @@ async function init()
 			updateSpeedOverlay(videoElement);
 		}
 
+		if(event.key.toLowerCase() === 'r'){
+			videoElement.playbackRate=1
+			updateSpeedOverlay(videoElement);
+		}
+
 		if(event.code === "Space" && !event.repeat){//event.repeat is true, if this event is repeated(key is held down)
 			event.preventDefault();
 			event.stopPropagation();
